@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fcfaf3">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Dárky do sbírky · Yuka Morii</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="icon.svg" width="38" height="38" alt=""> Yuka Morii</div>
+    <button class="help" id="guideButton">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 13.5m0 3v.1"/></svg>
+      Jak vybírat
+    </button>
+  </header>
+  <main>
+    <section class="banner">
+      <div>
+        <h1>Dárky do sbírky</h1>
+        <p>Vyber kartičku a po nákupu si ji odškrtni.</p>
+        <div class="progress"><span id="count" aria-live="polite"></span><progress aria-label="Koupené karty" value="0" max="19"></progress></div>
+      </div>
+      <img src="gift.svg" alt="">
+    </section>
+    <p id="warning" role="alert" hidden>Prohlížeč nepovolil ukládání. Po zavření stránky se zaškrtnutí ztratí.</p>
+    <div class="toolbar">
+      <div role="group" aria-label="Zobrazit karty" class="filters">
+        <button data-filter="all" aria-pressed="true">Všechny</button>
+        <button data-filter="open" aria-pressed="false">Zbývá</button>
+        <button data-filter="done" aria-pressed="false">Koupené</button>
+      </div>
+      <label class="sorting">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg>
+        <select aria-label="Seřadit karty" id="sort">
+          <option value="default">Výchozí pořadí</option>
+          <option value="price">Od nejlevnější</option>
+          <option value="name">Podle názvu</option>
+          <option value="set">Podle edice</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+    </div>
+    <noscript>Pro zobrazení karet prosím zapni JavaScript.</noscript>
+    <section id="grid" aria-label="Seznam karet"></section>
+    <p id="empty" role="status" hidden></p>
+  </main>
+  <footer>
+    <p>Zaškrtnutí se ukládají jen v tomto prohlížeči. Zůstanou tak překvapením.</p>
+    <p>Orientační ceny bez dopravy · Cardmarket, 28. 12. 2026 · Obrázky karet z <a href="https://tcgdex.dev/" rel="noreferrer">TCGdex</a></p>
+    <p>Ilustrace karet © Yuka Morii · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc.</p>
+  </footer>
+  <template id="tile">
+    <article>
+      <button class="preview">
+        <img alt="" width="600" height="825">
+        <span class="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
+      </button>
+      <div class="info">
+        <h2></h2>
+        <p class="edition"></p>
+        <p class="price"></p>
+      </div>
+      <a class="shop" target="_blank" rel="noopener noreferrer">Cardmarket <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      <label class="check"><input type="checkbox"> Koupeno</label>
+    </article>
+  </template>
+  <dialog id="guide" aria-labelledby="tips">
+    <button class="close" aria-label="Zavřít">×</button>
+    <h2 id="tips">Jak vybírat</h2>
+    <p><b>1. Porovnej obrázek i číslo.</b> Klepnutím na kartu si ji zvětšíš. Na Cardmarketu zkontroluj edici a číslo, hlavně u čtyř různých karet Ditto.</p>
+    <p><b>2. Zkontroluj filtry.</b> Vždy anglicky (English), bez podpisu a úprav (Signed a Altered nastav na No). Stačí jeden kus.</p>
+    <p><b>3. Vyber stav.</b> U Wobbuffeta alespoň Excellent (EX), u ostatních alespoň Good (GD). Near Mint (NM) a Mint (MT) jsou také v pořádku.</p>
+    <p><b>4. Připočti poštovné.</b> Ceny tady jsou orientační pro všechny jazyky a stavy. Anglické karty můžou být dražší.</p>
+    <p><b>5. Zaškrtni Koupeno.</b> Dalším klepnutím to můžeš vrátit. Seznam nákupů zůstane jen v tomto prohlížeči. Smazáním dat webu o něj přijdeš.</p>
+  </dialog>
+  <dialog id="detail" aria-labelledby="title">
+    <button class="close" aria-label="Zavřít">×</button>
+    <h2 id="title"></h2>
+    <p class="edition"></p>
+    <img alt="">
+    <p id="spec"></p>
+    <a class="shop" target="_blank" rel="noopener noreferrer">Nabídky na Cardmarketu ↗</a>
+  </dialog>
+</body>
+</html>
