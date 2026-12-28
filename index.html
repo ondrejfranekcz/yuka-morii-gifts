@@ -68,7 +68,10 @@
         <p class="edition"></p>
         <p class="price"></p>
       </div>
-      <a class="shop" target="_blank" rel="noopener noreferrer">Cardmarket <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6H7m11 0v11"/></svg></a>
+      <div class="sellers">
+        <a class="shop local" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🇨🇿</span> Prodejci z Česka</a>
+        <a class="shop worldwide" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🇪🇺</span> Všichni prodejci</a>
+      </div>
       <label class="check"><input type="checkbox"> Koupeno</label>
     </article>
   </template>
@@ -76,9 +79,9 @@
     <button class="close" aria-label="Zavřít">×</button>
     <h2 id="tips">Jak vybírat</h2>
     <p><b>1. Porovnej obrázek i číslo.</b> Klepnutím na kartu si ji zvětšíš. Na Cardmarketu zkontroluj edici a číslo, hlavně u čtyř různých karet Ditto.</p>
-    <p><b>2. Zkontroluj filtry.</b> Vždy anglicky (English), bez podpisu a úprav (Signed a Altered nastav na No). Stačí jeden kus.</p>
-    <p><b>3. Vyber stav.</b> U Wobbuffeta alespoň Excellent (EX), u ostatních alespoň Good (GD). Near Mint (NM) a Mint (MT) jsou také v pořádku.</p>
-    <p><b>4. Připočti poštovné.</b> Ceny tady jsou orientační pro všechny jazyky a stavy. Anglické karty můžou být dražší.</p>
+    <p><b>2. Začni tlačítkem „Prodejci z Česka“.</b> Na Cardmarketu zkontroluj, že je u země prodejce vybrané Česko (Czech Republic). Pokud kartu nenajdeš nebo je moc drahá, zkus „Všichni prodejci“.</p>
+    <p><b>3. Zkontroluj kartu a její stav.</b> Stačí jeden kus v angličtině (English), bez podpisu a úprav (Signed a Altered nastav na No). U Wobbuffeta vyber alespoň Excellent (EX), u ostatních alespoň Good (GD).</p>
+    <p><b>4. Porovnej celkovou cenu včetně poštovného.</b> Levnější karta ze zahraničí může s dopravou vyjít dráž. Ceny v seznamu jsou orientační, bez dopravy a za všechny jazyky i stavy.</p>
     <p><b>5. Zaškrtni Koupeno.</b> Dalším klepnutím to můžeš vrátit. Seznam nákupů zůstane jen v tomto prohlížeči. Smazáním dat webu o něj přijdeš.</p>
   </dialog>
   <dialog id="detail" aria-labelledby="title">
@@ -87,7 +90,7 @@
     <p class="edition"></p>
     <img alt="">
     <p id="spec"></p>
-    <a class="shop" target="_blank" rel="noopener noreferrer">Nabídky na Cardmarketu ↗</a>
+    <div id="detailLinks"></div>
   </dialog>
 </body>
 </html>

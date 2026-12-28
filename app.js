@@ -44,12 +44,19 @@ function makeTile(card, index) {
   tile.querySelector("h2").textContent = name;
   tile.querySelector(".edition").textContent = edition;
   tile.querySelector(".price").textContent = "≈ " + priceFormat.format(price);
-  const link = tile.querySelector(".shop");
-  link.href = "https://www.cardmarket.com/en/Pokemon/Products?" + new URLSearchParams({
+  const sellers = tile.querySelector(".sellers");
+  const url = new URL("https://www.cardmarket.com/en/Pokemon/Products");
+  url.search = new URLSearchParams({
     idProduct: product, language: 1, minCondition: condition === "EX" ? 3 : 4,
     isSigned: "N", isAltered: "N"
   });
-  link.setAttribute("aria-label", "Cardmarket – " + label);
+  const all = sellers.querySelector(".worldwide");
+  all.href = url.href;
+  all.setAttribute("aria-label", "Všichni prodejci na Cardmarketu – " + label);
+  url.searchParams.set("sellerCountry", "6"); // Czech Republic
+  const local = sellers.querySelector(".local");
+  local.href = url.href;
+  local.setAttribute("aria-label", "Prodejci z Česka na Cardmarketu – " + label);
   const preview = tile.querySelector(".preview");
   preview.setAttribute("aria-label", "Zvětšit kartu " + label);
   preview.onclick = () => {
@@ -58,7 +65,7 @@ function makeTile(card, index) {
     $("#detail img").src = image.src;
     $("#detail img").alt = label;
     $("#spec").textContent = "Anglicky · " + condition + " nebo lepší · bez podpisu a úprav";
-    $("#detail a").href = link.href;
+    $("#detailLinks").replaceChildren(sellers.cloneNode(true));
     detail.showModal();
   };
   const box = tile.querySelector("input");
