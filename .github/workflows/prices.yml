@@ -1,0 +1,38 @@
+name: Refresh gift prices
+on:
+  schedule:
+    - cron: '17 6 * * 1' # Mondays at 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: gift-prices
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate and refresh all Cardmarket prices
+        run: |
+          curl -fsSL --retry 3 --max-time 90 https://downloads.s3.cardmarket.com/productCatalog/priceGuide/price_guide_6.json -o "$RUNNER_TEMP/guide.json"
+          python3 .github/refresh.py "$RUNNER_TEMP/guide.json"
+          node --check catalog.js
+      - name: Save updated snapshot
+        run: |
+          if ! git diff --quiet -- catalog.js; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add catalog.js
+            git commit -m "Refresh weekly Cardmarket guide prices"
+            git push origin HEAD:main
+          fi
+      # GITHUB_TOKEN pushes alone do not trigger Pages builds.
+      - name: Publish latest snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -48,13 +48,23 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </label>
     </div>
+    <div class="budget" role="group" aria-label="Cena jedné karty bez dopravy">
+      <button data-budget="any" aria-pressed="true">Všechny ceny</button>
+      <button data-budget="low" aria-pressed="false">Do 299 Kč</button>
+      <button data-budget="mid" aria-pressed="false">300–500 Kč</button>
+      <button data-budget="high" aria-pressed="false">Nad 500 Kč</button>
+    </div>
+    <div class="summary">
+      <span id="results" role="status"></span>
+      <span>Odhad bez dopravy · <time id="guideDate"></time></span>
+    </div>
     <noscript>Pro zobrazení karet prosím zapni JavaScript.</noscript>
     <section id="grid" aria-label="Seznam karet"></section>
     <p id="empty" role="status" hidden></p>
   </main>
   <footer>
     <p>Zaškrtnutí se ukládají jen v tomto prohlížeči. Zůstanou tak překvapením.</p>
-    <p>Orientační ceny bez dopravy · Cardmarket, 28. 12. 2026 · Obrázky karet z <a href="https://tcgdex.dev/" rel="noreferrer">TCGdex</a></p>
+    <p>Ceny podle Cardmarketu · <span id="rate"></span> · Obrázky karet z <a href="https://tcgdex.dev/" rel="noreferrer">TCGdex</a></p>
     <p>Ilustrace karet © Yuka Morii · Pokémon © Nintendo / Creatures Inc. / GAME FREAK inc.</p>
   </footer>
   <template id="tile">
@@ -64,9 +74,9 @@
         <span class="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></span>
       </button>
       <div class="info">
-        <h2></h2>
+        <div class="identity"><h2></h2><span class="badge"></span></div>
         <p class="edition"></p>
-        <p class="price"></p>
+        <p class="price"><span class="czk"></span> <span class="eur"></span></p>
       </div>
       <div class="sellers">
         <a class="shop local" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🇨🇿</span> Prodejci z Česka</a>
@@ -80,8 +90,8 @@
     <h2 id="tips">Jak vybírat</h2>
     <p><b>1. Porovnej obrázek i číslo.</b> Klepnutím na kartu si ji zvětšíš. Na Cardmarketu zkontroluj edici a číslo, hlavně u čtyř různých karet Ditto.</p>
     <p><b>2. Začni tlačítkem „Prodejci z Česka“.</b> Na Cardmarketu zkontroluj, že je u země prodejce vybrané Česko (Czech Republic). Pokud kartu nenajdeš nebo je moc drahá, zkus „Všichni prodejci“.</p>
-    <p><b>3. Zkontroluj kartu a její stav.</b> Stačí jeden kus v angličtině (English), bez podpisu a úprav (Signed a Altered nastav na No). U Wobbuffeta vyber alespoň Excellent (EX), u ostatních alespoň Good (GD).</p>
-    <p><b>4. Porovnej celkovou cenu včetně poštovného.</b> Levnější karta ze zahraničí může s dopravou vyjít dráž. Ceny v seznamu jsou orientační, bez dopravy a za všechny jazyky i stavy.</p>
+    <p><b>3. Zkontroluj kartu a její stav.</b> Stačí jeden kus v angličtině (English), bez podpisu a úprav (Signed a Altered nastav na No). Značka EN znamená angličtinu. GD+ znamená stav Good nebo lepší, EX+ u Wobbuffeta znamená Excellent nebo lepší.</p>
+    <p><b>4. Porovnej celkovou cenu včetně poštovného.</b> Levnější karta ze zahraničí může s dopravou vyjít dráž. Filtr vychází z odhadu za jednu kartu bez dopravy. Cardmarket do něj zahrnuje všechny jazyky a stavy. Anglické karty můžou být dražší.</p>
     <p><b>5. Zaškrtni Koupeno.</b> Dalším klepnutím to můžeš vrátit. Seznam nákupů zůstane jen v tomto prohlížeči. Smazáním dat webu o něj přijdeš.</p>
   </dialog>
   <dialog id="detail" aria-labelledby="title">
@@ -89,6 +99,7 @@
     <h2 id="title"></h2>
     <p class="edition"></p>
     <img alt="">
+    <div id="detailPrice"></div>
     <p id="spec"></p>
     <div id="detailLinks"></div>
   </dialog>

@@ -4,7 +4,21 @@ const grid = $("#grid");
 const detail = $("#detail");
 const key = id => "morii-gifts:v1:" + id;
 const priceFormat = new Intl.NumberFormat("cs-CZ", { style: "currency", currency: "EUR" });
+const rate = 24.39;
+const czkFormat = new Intl.NumberFormat("cs-CZ", {
+  style: "currency", currency: "CZK", maximumFractionDigits: 0
+});
+const cards = catalog.cards.map(([id, name, set, product, price]) => ({
+  id, name, set, product, price, number: id.split("-")[1],
+  czk: Math.round(price * rate),
+  condition: id.startsWith("hgss1-") ? "EX" : "GD"
+}));
+$("#rate").textContent = "Pevný kurz 1 € = " + rate.toLocaleString("cs-CZ") + " Kč";
+$("#guideDate").dateTime = catalog.date;
+$("#guideDate").textContent = new Date(catalog.date).toLocaleDateString("cs-CZ", {timeZone:"UTC"});
+
 const bought = new Set();
+let budget = "any";
 let filter = "all";
 
 function readChecks() {
@@ -26,16 +40,23 @@ function update() {
     const done = bought.has(tile.dataset.id);
     tile.classList.toggle("done", done);
     tile.querySelector("input").checked = done;
-    tile.hidden = (filter === "open" && done) || (filter === "done" && !done);
+    tile.hidden = (filter === "open" && done) || (filter === "done" && !done) ||
+      (budget !== "any" && budget !== tile.dataset.band);
     if (!tile.hidden) visible++;
   }
+  $("#results").textContent = "Zobrazeno " + visible + " z " + cards.length;
   $("#empty").hidden = visible > 0;
+  if (budget !== "any") {
+    $("#empty").textContent = "Žádná karta neodpovídá výběru. Zkus jiné cenové rozmezí nebo stav nákupu.";
+    return;
+  }
   $("#empty").textContent = filter === "done" ? "Zatím tu nic není. Po nákupu zaškrtni u karty Koupeno." : "Všechny karty už jsou koupené!";
 }
 function makeTile(card, index) {
   const {id, name, set, number, condition, product, price} = card;
   const tile = $("#tile").content.firstElementChild.cloneNode(true);
   tile.dataset.id = id;
+  tile.dataset.band = card.czk < 300 ? "low" : card.czk <= 500 ? "mid" : "high";
   const edition = set + " · #" + number;
   const label = name + ", " + edition;
   const image = tile.querySelector("img");
@@ -43,7 +64,11 @@ function makeTile(card, index) {
   if (index >= 8) image.loading = "lazy";
   tile.querySelector("h2").textContent = name;
   tile.querySelector(".edition").textContent = edition;
-  tile.querySelector(".price").textContent = "≈ " + priceFormat.format(price);
+  const badge = tile.querySelector(".badge");
+  badge.textContent = "EN · " + condition + "+";
+  badge.title = "Anglicky, stav " + (condition === "EX" ? "Excellent" : "Good") + " nebo lepší";
+  tile.querySelector(".czk").textContent = "≈ " + czkFormat.format(card.czk);
+  tile.querySelector(".eur").textContent = priceFormat.format(price);
   const sellers = tile.querySelector(".sellers");
   const url = new URL("https://www.cardmarket.com/en/Pokemon/Products");
   url.search = new URLSearchParams({
@@ -64,6 +89,7 @@ function makeTile(card, index) {
     $("#detail .edition").textContent = edition;
     $("#detail img").src = image.src;
     $("#detail img").alt = label;
+    $("#detailPrice").replaceChildren(tile.querySelector(".price").cloneNode(true));
     $("#spec").textContent = "Anglicky · " + condition + " nebo lepší · bez podpisu a úprav";
     $("#detailLinks").replaceChildren(sellers.cloneNode(true));
     detail.showModal();
@@ -81,7 +107,7 @@ function makeTile(card, index) {
       $("#warning").hidden = false;
     }
     update();
-    if (tile.hidden) $('[aria-pressed="true"]').focus({preventScroll:true});
+    if (tile.hidden) $('.filters [aria-pressed="true"]').focus({preventScroll:true});
   };
   return tile;
 }
@@ -97,14 +123,18 @@ function render() {
   grid.replaceChildren(...list.map(makeTile));
   update();
 }
-for (const button of document.querySelectorAll("[data-filter]")) {
-  button.onclick = () => {
-    $('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
-    button.setAttribute("aria-pressed", "true");
-    filter = button.dataset.filter;
-    update();
-  };
+function bindFilter(group, select) {
+  for (const button of group.querySelectorAll("button")) {
+    button.onclick = () => {
+      group.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+      button.setAttribute("aria-pressed", "true");
+      select(button.dataset);
+      update();
+    };
+  }
 }
+bindFilter($(".filters"), data => { filter = data.filter; });
+bindFilter($(".budget"), data => { budget = data.budget; });
 $("#sort").onchange = render;
 $("#guideButton").onclick = () => $("#guide").showModal();
 for (const dialog of document.querySelectorAll("dialog")) {

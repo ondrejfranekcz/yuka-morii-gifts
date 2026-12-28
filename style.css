@@ -25,7 +25,13 @@ progress{appearance:none;-webkit-appearance:none;background:#fff2c6;border:none;
 progress::-webkit-progress-bar{background:#fff2c6}
 progress::-webkit-progress-value{background:var(--ink);border-radius:20px}
 progress::-moz-progress-bar{background:var(--ink);border-radius:20px}
-.toolbar{margin:28px 0 22px}
+.toolbar{margin:24px 0 12px}
+.budget{display:flex;flex-wrap:wrap;gap:8px}
+.budget button{font-size:14px;font-weight:800;min-height:42px;padding:6px 16px;border:1px solid var(--line);border-radius:24px;background:white}
+.budget button:hover{border-color:#b29444}
+.budget [aria-pressed=true]{background:#ffdf80;border-color:#e7bc48}
+.summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;margin:12px 0 16px;font-size:13px;color:var(--muted)}
+#results{font-weight:850}
 .filters{gap:4px;padding:4px;border-radius:30px;background:#eeede5}
 .filters button{border-radius:24px;padding:10px 20px;font-size:15px;font-weight:850}
 .filters [aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 2px 4px #20314922}
@@ -47,7 +53,13 @@ article:nth-child(4n+4) .preview{background:#e6f1e6}
 .info{padding:14px 2px 12px;flex:1;display:flex;flex-direction:column}
 h2{font-size:22px;font-weight:950;letter-spacing:-.035em;line-height:1.18}
 .edition{color:var(--muted);font-size:14px;margin:4px 0 8px;line-height:1.3}
-.price{margin-top:auto;font-size:17px;font-weight:850}
+.identity,.price{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.identity{justify-content:space-between}
+.badge{white-space:nowrap;font-size:12px;font-weight:900;padding:3px 8px;border-radius:8px;color:#17594d;background:#e4f4ed}
+.price{margin-top:auto;font-size:18px;font-weight:900;align-items:baseline;line-height:1.25}
+.price span{white-space:nowrap}
+.eur{font-size:14px;font-weight:700;color:var(--muted)}
+#detailPrice .price{justify-content:center}
 .shop{text-align:center;padding:4px;line-height:1.2;text-decoration:none;min-height:44px;border-radius:12px;background:#e8efff;color:#204e99;font-weight:900;font-size:15px}
 .sellers{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .shop.local{background:var(--ink);color:white}
@@ -87,9 +99,15 @@ body:has(dialog[open]){overflow:hidden}
  .banner{padding:25px 4%}
  .banner p{max-width:57%;margin-bottom:14px}
  .filters button{padding:10px 12px}
- .toolbar{margin:20px 0 16px}
+ .toolbar{margin:18px 0 10px}
 }
 @media(max-width:550px){
+ .budget{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .budget button{min-height:44px;padding:4px}
+ .summary{font-size:12px}
+ .identity{flex-direction:column;align-items:flex-start}
+ .badge{font-size:11px;padding:2px 6px}
+ .eur{font-size:13px}
  .brand{font-size:21px;gap:7px}
  .brand img{width:32px;height:32px}
  .help{font-size:14px;gap:5px}
